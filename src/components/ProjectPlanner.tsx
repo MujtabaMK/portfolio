@@ -5,15 +5,18 @@ import WhatsAppIcon from './WhatsAppIcon';
 const WHATSAPP_NUMBER = '919028230580';
 const EMAIL = 'mujtabakhan@mujtabakhan.com';
 
-const platforms = ['iPhone app', 'Android app', 'Both iOS & Android', 'Not sure yet'];
+const platforms = ['iPhone app', 'Android app', 'Both iOS & Android', 'Website', 'Web app', 'App + Website', 'Not sure yet'];
 const appTypes = ['Business / internal', 'E-commerce', 'Health & fitness', 'Productivity', 'Education', 'Social / community', 'Other'];
-const featureList = ['Login & accounts', 'Payments', 'Push notifications', 'Maps & location', 'Chat', 'Admin dashboard', 'Offline mode', 'AI features'];
-const stages = ['Just an idea', 'I have designs', 'Improve an existing app'];
+const featureList = ['Login & accounts', 'Payments', 'Push notifications', 'Maps & location', 'Chat', 'Admin dashboard', 'Offline mode', 'AI features', 'SEO & speed', 'Contact / booking forms'];
+const stages = ['Just an idea', 'I have designs', 'Improve an existing app or site'];
 
 const recommendation: Record<string, string> = {
   'iPhone app': 'Native Swift / SwiftUI for the smoothest iPhone experience.',
   'Android app': 'Flutter for Android, so adding iOS later is quick.',
   'Both iOS & Android': 'Flutter: one codebase for iOS and Android, so it ships faster.',
+  'Website': 'React + Tailwind: a fast, SEO-friendly site that looks great on every screen.',
+  'Web app': 'React front end with Firebase or a Node backend, so it runs in any browser with no install.',
+  'App + Website': 'Flutter for iOS & Android plus a React website, sharing one backend so everything stays in sync.',
   'Not sure yet': "No problem. We'll pick the right stack together for your goals and budget.",
 };
 
@@ -65,7 +68,7 @@ export default function ProjectPlanner() {
   const progress = Math.round((answered / 5) * 100);
 
   const message = useMemo(() => {
-    const lines = [`Hi Mujtaba! 👋 I'd like to discuss an app project.`, ''];
+    const lines = [`Hi Mujtaba! 👋 I'd like to discuss a project.`, ''];
     if (platform) lines.push(`• Platform: ${platform}`);
     if (appType) lines.push(`• Type: ${appType}`);
     if (features.length) lines.push(`• Features: ${features.join(', ')}`);
@@ -77,7 +80,7 @@ export default function ProjectPlanner() {
 
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
-    `App project enquiry${appType ? ` (${appType})` : ''}`
+    `Project enquiry${appType ? ` (${appType})` : ''}`
   )}&body=${encodeURIComponent(message)}`;
 
   const pick = (setter: (v: string) => void, current: string) => (v: string) => setter(current === v ? '' : v);
@@ -91,7 +94,7 @@ export default function ProjectPlanner() {
               <Sparkles className="w-3.5 h-3.5" /> Takes 30 seconds
             </div>
             <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
-              Plan your <span className="text-gradient">app</span>
+              Plan your <span className="text-gradient">project</span>
             </h3>
             <p className="text-sm text-foreground/60 mt-1">Tap what fits. I'll get a clear brief and reply with next steps.</p>
           </div>
@@ -117,7 +120,7 @@ export default function ProjectPlanner() {
                 <Chip key={p} label={p} selected={platform === p} onClick={() => pick(setPlatform, platform)(p)} />
               ))}
             </Step>
-            <Step n={2} title="What kind of app?">
+            <Step n={2} title="What kind of project?">
               {appTypes.map((t) => (
                 <Chip key={t} label={t} selected={appType === t} onClick={() => pick(setAppType, appType)(t)} />
               ))}
@@ -160,7 +163,7 @@ export default function ProjectPlanner() {
                 </span>
                 <div className="leading-tight">
                   <div className="text-sm font-semibold text-white">Mujtaba Khan</div>
-                  <div className="text-[11px] text-white/75">iOS · Android · Flutter developer</div>
+                  <div className="text-[11px] text-white/75">iOS · Android · Web developer</div>
                 </div>
               </div>
               <div className="p-4 min-h-[220px] bg-[radial-gradient(rgba(0,0,0,0.045)_1px,transparent_1px)] [background-size:14px_14px]">
