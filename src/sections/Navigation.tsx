@@ -100,7 +100,13 @@ export default function Navigation({ isScrolled }: NavigationProps) {
                 />
               </a>
             ))}
-            
+            <a
+              href="/books/"
+              className="relative text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300"
+            >
+              Library
+            </a>
+
             <a
               href="#planner"
               onClick={(e) => handleNavClick(e, '#planner')}
@@ -149,7 +155,7 @@ export default function Navigation({ isScrolled }: NavigationProps) {
       {/* Mobile Menu */}
       <div
         className={`md:hidden bg-background/95 backdrop-blur-xl border-b border-foreground/10 overflow-hidden transition-all duration-300 ${
-          isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          isMenuOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <div className="px-4 py-4 space-y-1">
@@ -166,6 +172,12 @@ export default function Navigation({ isScrolled }: NavigationProps) {
               {link.name}
             </a>
           ))}
+          <a
+            href="/books/"
+            className="block py-3 px-4 rounded-lg text-base font-medium text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors duration-300"
+          >
+            Library <span className="text-foreground/50 text-sm font-normal">· my novels</span>
+          </a>
         </div>
       </div>
     </header>

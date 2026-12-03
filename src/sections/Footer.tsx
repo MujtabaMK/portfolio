@@ -37,6 +37,9 @@ export default function Footer() {
               {link}
             </a>
           ))}
+          <a href="/books/" className="text-foreground/65 hover:text-foreground transition-colors">
+            MHK Library (novels)
+          </a>
         </div>
       </div>
     </footer>
