@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /books/admin/
 
 Sitemap: https://mujtabakhan.com/sitemap.xml
+Sitemap: https://mujtabakhan.com/books/sitemap.xml
